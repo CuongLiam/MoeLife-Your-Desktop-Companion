@@ -1,1 +1,67 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-ink: #231e3d;
+  --color-ink-muted: #575270;
+  --color-sidebar: rgba(35, 30, 61, 0.94);
+  --color-card: rgba(255, 250, 255, 0.88);
+  --color-accent-pink: #f4b6c9;
+  --color-accent-purple: #a89bff;
+  --color-accent-coral: #e85b35;
+  --color-accent-amber: #f7a833;
+  --color-accent-rose: #e57a9e;
+  --color-accent-violet: #8e7cff;
+  --color-accent-sky: #6bb8ff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark body {
+    color: #f3effe;
+  }
+}
+
+.moelife-bg {
+  background-image: linear-gradient(
+    128.66deg,
+    rgb(239, 230, 250) 0%,
+    rgb(253, 238, 243) 41.667%,
+    rgb(230, 238, 249) 83.333%
+  );
+  transition: background-image 0.25s ease;
+}
+
+.dark .moelife-bg {
+  background-image: linear-gradient(
+    128.66deg,
+    rgb(21, 17, 36) 0%,
+    rgb(32, 23, 48) 45%,
+    rgb(18, 24, 42) 100%
+  );
+}
+
+.glass-card {
+  background: rgba(255, 250, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 24px 0 rgba(35, 30, 61, 0.1);
+}
+
+.dark .glass-card {
+  background: rgba(36, 30, 62, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.35);
+}
